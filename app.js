@@ -146,26 +146,21 @@ async function detectHands() {
         drawHand(hand);
 
 
-        // Get wrist and pointer finger position
+        // Get wrist position
         const wristY = hand[0].y;
-        const pointerFingerY = hand[8].y;  // Pointer finger tip (landmark 8)
-
-
-        // Calculate pointing direction (positive = pointing down)
-        const pointingDirection = pointerFingerY - wristY;
 
 
         // Smooth movement
         if(smoothY === null) {
 
-            smoothY = pointingDirection;
+            smoothY = wristY;
 
         }
 
 
         smoothY =
         smoothY * 0.8 +
-        pointingDirection * 0.2;
+        wristY * 0.2;
 
 
 
