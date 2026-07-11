@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hand Gesture Scroll</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- MediaPipe -->
+    <script type="module">
+        import {
+            HandLandmarker,
+            FilesetResolver
+        } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest";
+
+        window.HandLandmarker = HandLandmarker;
+        window.FilesetResolver = FilesetResolver;
+    </script>
+</head>
+
+<body>
+
+    <h1>🖐 Hand Gesture Scroll</h1>
+
+    <div class="container">
+
+        <video id="webcam" autoplay playsinline></video>
+
+        <canvas id="canvas"></canvas>
+
+        <div id="status">
+            Initializing...
+        </div>
+
+    </div>
+
+
+    <div class="content">
+
+        <h2>Test Scrolling</h2>
+
+        <p>
+            Move your hand up and down in front of the camera.
+            Later we will connect this to scrolling.
+        </p>
+
+        <p>
+            Scroll test content...
+        </p>
+
+        <div class="long-text">
+
+            <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            Vestibulum vitae orci sed neque tincidunt luctus.
+            </p>
+
+            <p>
+            This page is intentionally long so you can test
+            gesture-controlled scrolling.
+            </p>
+
+            <p>
+            More content here...
+            </p>
+
+            <p>
+            Keep adding content for testing.
+            </p>
+
+            <p>
+            End of test area.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script src="app.js"></script>
+
+</body>
+</html>
